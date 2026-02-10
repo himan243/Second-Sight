@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Sight - Accessibility Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Accessibility announcement region -->
+    <div id="announcements" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <div class="container">
+        <!-- Header with voice control status -->
+        <header>
+            <h1>👁️ Second Sight</h1>
+            <p id="status">Voice Assistant for the Visually Impaired</p>
+            <div class="voice-indicator" id="voiceIndicator">
+                <span class="pulse"></span>
+                <span id="voiceStatus">Tap to start voice mode</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Main Camera/Upload Section -->
+            <div class="scan-section">
+                <div class="camera-container" id="cameraContainer">
+                    <video id="camera" autoplay playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                    
+                    <div class="camera-overlay">
+                        <div class="scan-frame"></div>
+                    </div>
+                </div>
+
+                <!-- Large, accessible buttons -->
+                <div class="controls">
+                    <button class="btn-primary btn-large" id="captureBtn" aria-label="Capture photo from camera">
+                        📷 Capture Photo
+                    </button>
+                    
+                    <button class="btn-secondary btn-large" id="uploadBtn" aria-label="Upload photo from gallery">
+                        🖼️ Upload Photo
+                        <input type="file" id="fileInput" accept="image/*" hidden aria-hidden="true">
+                    </button>
+
+                    <button class="btn-voice btn-large" id="voiceBtn" aria-label="Start voice mode">
+                        🎤 Voice Mode
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <section class="profile-section" id="profileSection">
+                <h2>👤 My Health Profile</h2>
+                <button class="btn-secondary" id="editProfileBtn" aria-label="Edit health profile">
+                    ✏️ Edit Profile
+                </button>
+
+                <div class="profile-display" id="profileDisplay">
+                    <div class="profile-item">
+                        <strong>Allergies:</strong>
+                        <span id="displayAllergies">None set</span>
+                    </div>
+                    <div class="profile-item">
+                        <strong>Medical Conditions:</strong>
+                        <span id="displayConditions">None set</span>
+                    </div>
+                    <div class="profile-item">
+                        <strong>Dietary Restrictions:</strong>
+                        <span id="displayDiet">None set</span>
+                    </div>
+                </div>
+
+                <!-- Profile Edit Form (hidden by default) -->
+                <div class="profile-form" id="profileForm" style="display: none;">
+                    <label for="allergies">
+                        Allergies (comma-separated):
+                        <textarea id="allergies" rows="2" placeholder="e.g., Peanuts, Shellfish, Dairy" aria-label="Enter your allergies"></textarea>
+                    </label>
+
+                    <label for="conditions">
+                        Medical Conditions:
+                        <textarea id="conditions" rows="2" placeholder="e.g., Diabetes, High Blood Pressure" aria-label="Enter your medical conditions"></textarea>
+                    </label>
+
+                    <label for="dietary">
+                        Dietary Restrictions:
+                        <textarea id="dietary" rows="2" placeholder="e.g., Vegetarian, Gluten-free, Low sodium" aria-label="Enter your dietary restrictions"></textarea>
+                    </label>
+
+                    <div class="form-actions">
+                        <button class="btn-primary" id="saveProfileBtn">💾 Save Profile</button>
+                        <button class="btn-secondary" id="cancelProfileBtn">❌ Cancel</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Options (shown after capture) -->
+            <section class="options-section" id="optionsSection" style="display: none;">
+                <h2>What would you like to know?</h2>
+                <div class="option-buttons">
+                    <button class="option-btn" data-action="ingredients" aria-label="Check ingredients">
+                        📝 Ingredients List
+                    </button>
+                    <button class="option-btn" data-action="allergens" aria-label="Check for allergens">
+                        ⚠️ Check Allergens
+                    </button>
+                    <button class="option-btn" data-action="expiry" aria-label="Check expiry date">
+                        📅 Expiry Date
+                    </button>
+                    <button class="option-btn" data-action="recipe" aria-label="View recipe">
+                        👨‍🍳 Recipe/Instructions
+                    </button>
+                    <button class="option-btn" data-action="nutrition" aria-label="Nutrition information">
+                        🥗 Nutrition Info
+                    </button>
+                    <button class="option-btn" data-action="safety" aria-label="Safety for my conditions">
+                        🏥 Safe for Me?
+                    </button>
+                    <button class="option-btn" data-action="describe" aria-label="Describe product">
+                        🔍 Describe Product
+                    </button>
+                    <button class="option-btn" data-action="all" aria-label="Tell me everything">
+                        📋 Everything
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner" role="status" aria-live="polite"></div>
+                <p id="loadingText">Analyzing image...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Analysis Results</h2>
+                <div class="result-content" id="resultContent"></div>
+                
+                <div class="result-actions">
+                    <button class="btn-primary" id="readAloudBtn" aria-label="Read results aloud">
+                        🔊 Read Aloud
+                    </button>
+                    <button class="btn-secondary" id="newScanBtn" aria-label="Scan another item">
+                        🔄 New Scan
+                    </button>
+                </div>
+            </section>
+
+            <!-- Voice Commands Help -->
+            <section class="help-section">
+                <details>
+                    <summary>Voice Commands Help</summary>
+                    <ul>
+                        <li><strong>"Scan"</strong> - Take a photo</li>
+                        <li><strong>"Ingredients"</strong> - Check ingredients</li>
+                        <li><strong>"Allergens"</strong> - Check for allergens</li>
+                        <li><strong>"Expiry date"</strong> - Check expiration</li>
+                        <li><strong>"Recipe"</strong> - Get recipe/instructions</li>
+                        <li><strong>"Is this safe?"</strong> - Check against your profile</li>
+                        <li><strong>"Read again"</strong> - Repeat last result</li>
+                        <li><strong>"Stop"</strong> - Stop reading</li>
+                    </ul>
+                </details>
+            </section>
+        </main>
+
+        <footer>
+            <p>🤖 Powered by Google Gemini Vision AI (Free Tier)</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

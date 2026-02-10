@@ -1,0 +1,30 @@
+{
+  "name": "second-sight",
+  "version": "2.0.0",
+  "description": "Second Sight - AI-powered accessibility assistant for visually impaired users",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "accessibility",
+    "visually-impaired",
+    "voice-assistant",
+    "gemini",
+    "vision-ai",
+    "allergen-detection",
+    "text-to-speech"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
